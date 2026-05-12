@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOCA CAFE | The Art of Brewing</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --espresso: #1C1412;
+            --mocha: #4A3728;
+            --latte: #C6A68E;
+            --cream: #F9F6F2;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--cream); color: var(--espresso); overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        header { 
+            background: var(--white); padding: 20px 8%; 
+            position: sticky; top: 0; z-index: 1000; 
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; letter-spacing: 2px; color: var(--espresso); cursor: pointer; }
+        .logo span { color: var(--latte); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--espresso); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--latte); }
+
+        .nav-icons { display: flex; gap: 20px; align-items: center; font-size: 18px; }
+        .cart-btn { position: relative; cursor: pointer; }
+        .cart-count { position: absolute; top: -10px; right: -10px; background: var(--mocha); color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; }
+
+        /* --- PAGES --- */
+        .page { display: none; animation: fadeIn 0.6s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HERO --- */
+        .hero {
+            height: 80vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+            url('https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(45px, 8vw, 90px); font-style: italic; margin-bottom: 20px; }
+        
+        .btn-mocha { 
+            padding: 15px 40px; background: var(--mocha); color: white; border: none; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; transition: 0.4s;
+        }
+        .btn-mocha:hover { background: var(--espresso); transform: translateY(-3px); }
+
+        /* --- MENU SECTION --- */
+        .container { padding: 80px 10%; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 45px; text-align: center; margin-bottom: 50px; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .menu-item { background: white; border-radius: 15px; overflow: hidden; transition: 0.3s; border: 1px solid #eee; }
+        .menu-item:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .menu-img { width: 100%; height: 250px; object-fit: cover; }
+        .menu-info { padding: 25px; text-align: center; }
+        .menu-info h3 { margin-bottom: 10px; font-family: 'Cormorant Garamond', serif; font-size: 24px; }
+        .price { color: var(--mocha); font-weight: 700; font-size: 20px; display: block; margin-bottom: 15px; }
+
+        /* --- CART --- */
+        .cart-container { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 30px; }
+        .cart-list { background: white; padding: 30px; border-radius: 10px; }
+        .summary { background: var(--espresso); color: white; padding: 30px; border-radius: 10px; height: fit-content; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--espresso); color: var(--cream); padding: 80px 10% 40px; text-align: center; }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 35px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">MOCA<span>CAFE</span></div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('menu')">Menu</a></li>
+            <li><a onclick="showPage('story')">Our Story</a></li>
+            <li><a onclick="showPage('contact')">Find Us</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="cart-btn" onclick="showPage('cart')">
+                <i class="fa fa-shopping-basket"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="home" class="page active">
+        <section class="hero">
+            <div>
+                <p style="letter-spacing: 4px; text-transform: uppercase; font-size: 12px; margin-bottom: 10px;">Artisan Coffee Roasters</p>
+                <h1>Roasted to Perfection</h1>
+                <button class="btn-mocha" onclick="showPage('menu')">View Menu</button>
+            </div>
+        </section>
+
+        <section class="container">
+            <div style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600" style="width: 100%; border-radius: 20px;">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h2 class="section-title" style="text-align: left;">The Moca Experience</h2>
+                    <p style="line-height: 1.8; margin-bottom: 25px;">Nestled in the heart of Racecourse, Rawalpindi, Moca Cafe is more than just a coffee shop. It's a sanctuary for those who appreciate the delicate balance of a perfect brew and a peaceful atmosphere.</p>
+                    <button class="btn-mocha" style="background: none; border: 1px solid var(--mocha); color: var(--mocha);" onclick="showPage('story')">Read Our Story</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="menu" class="page">
+        <div class="container">
+            <h2 class="section-title">Our Coffee Selection</h2>
+            <div class="menu-grid" id="menu-container">
+                </div>
+        </div>
+    </main>
+
+    <main id="story" class="page">
+        <div class="container" style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">Brewed with Passion</h2>
+            <p style="font-size: 18px; line-height: 2; margin-bottom: 40px;">
+                Our journey began with a simple mission: to bring the world's finest beans to the people of Rawalpindi. 
+                We source our beans ethically from the highlands of Ethiopia and Colombia, roasting them in small batches 
+                to ensure every cup of Moca Coffee is a masterpiece.
+            </p>
+            <img src="https://images.pexels.com/photos/894612/pexels-photo-894612.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" style="width: 100%; border-radius: 10px;">
+        </div>
+    </main>
+
+    <main id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">Visit Moca</h2>
+            <div class="cart-container">
+                <div style="background: white; padding: 40px; border-radius: 10px;">
+                    <h3>Location</h3>
+                    <p style="margin: 20px 0; opacity: 0.8;">Shop #12, Elite Commercial Strip,<br>Racecourse Road, Rawalpindi Cantt.</p>
+                    <p><strong>Hours:</strong> 08:00 AM - 11:00 PM</p>
+                    <p><strong>Phone:</strong> +92 51 555 0123</p>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Table Reserved! See you soon.');" style="display:flex; flex-direction:column; gap:15px;">
+                    <h3>Reserve a Table</h3>
+                    <input type="text" placeholder="Name" style="padding:12px; border:1px solid #ddd;" required>
+                    <input type="datetime-local" style="padding:12px; border:1px solid #ddd;" required>
+                    <button class="btn-mocha">Book Now</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <main id="cart" class="page">
+        <div class="container">
+            <h2 class="section-title">Your Order</h2>
+            <div class="cart-container">
+                <div class="cart-list" id="cart-items">
+                    </div>
+                <div class="summary">
+                    <h3>Summary</h3>
+                    <div style="display:flex; justify-content:space-between; margin: 20px 0;">
+                        <span>Total</span>
+                        <strong id="cart-total">Rs. 0</strong>
+                    </div>
+                    <button class="btn-mocha" style="width: 100%; background: var(--latte);" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">MOCA<span>CAFE</span></div>
+        <p>Premium Coffee Roasters • Racecourse Rawalpindi</p>
+        <div style="margin: 30px 0; font-size: 20px; display: flex; justify-content: center; gap: 20px;">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+        <p style="font-size: 11px; opacity: 0.5;">&copy; 2026 MOCA CAFE PAKISTAN. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: "Signature Moca", price: 650, img: "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 2, name: "Iced Vanilla Latte", price: 720, img: "https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 3, name: "Caramel Macchiato", price: 780, img: "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 4, name: "Flat White", price: 580, img: "https://images.pexels.com/photos/350478/pexels-photo-350478.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 5, name: "Espresso Shot", price: 350, img: "data:image/jpeg;base64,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" },
+            { id: 6, name: "Dark Choc Brownie", price: 450, img: "https://images.pexels.com/photos/45202/brownie-dessert-cake-sweet-45202.jpeg?auto=compress&cs=tinysrgb&w=400" }
+        ];
+
+        let cart = [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if(pageId === 'cart') renderCart();
+            window.scrollTo(0,0);
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menuItems.map(item => `
+                <div class="menu-item">
+                    <img src="${item.img}" class="menu-img">
+                    <div class="menu-info">
+                        <h3>${item.name}</h3>
+                        <span class="price">Rs. ${item.price}</span>
+                        <button class="btn-mocha" style="padding:10px 20px; font-size:12px;" onclick="addToCart(${item.id})">Add to Order</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(p => p.id === id);
+            cart.push(item);
+            document.getElementById('cart-count').innerText = cart.length;
+            alert(item.name + " added to your order!");
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items');
+            const total = document.getElementById('cart-total');
+            if(cart.length === 0) {
+                list.innerHTML = "<p>Your order is empty.</p>";
+                total.innerText = "Rs. 0";
+                return;
+            }
+            let sum = 0;
+            list.innerHTML = cart.map((item, index) => {
+                sum += item.price;
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid #eee;">
+                        <span>${item.name}</span>
+                        <strong>Rs. ${item.price}</strong>
+                        <i class="fa fa-times" style="color:red; cursor:pointer;" onclick="removeFromCart(${index})"></i>
+                    </div>
+                `;
+            }).join('');
+            total.innerText = "Rs. " + sum;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+        }
+
+        function checkout() {
+            if(cart.length === 0) return;
+            alert("Order received! Your coffee is being brewed at our Racecourse branch.");
+            cart = [];
+            document.getElementById('cart-count').innerText = 0;
+            showPage('home');
+        }
+
+        renderMenu();
+    </script>
+</body>
+</html>
